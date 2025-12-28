@@ -1,0 +1,34 @@
+{% extends "base.html" %} {% block content %}
+<h2>📦 Administração de Produtos</h2>
+
+<a href="/admin/novo">➕ Novo Produto</a>
+
+<table border="1" cellpadding="8" cellspacing="0" style="margin-top: 15px">
+  <tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Preço</th>
+    <th>Imagem</th>
+    <th>Ações</th>
+  </tr>
+
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.nome }}</td>
+    <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+    <td>{{ p.imagem }}</td>
+    <td>
+      <a href="/admin/editar/{{ p.id }}">✏ Editar</a>
+      |
+      <a
+        href="/admin/excluir/{{ p.id }}"
+        onclick="return confirm('Deseja excluir este produto?')"
+      >
+        ❌ Excluir
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

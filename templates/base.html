@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniShop</title>
+
+    <!-- Link to the CSS file -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  <header>
+    <h1>🛒 MiniShop</h1>
+    <p>E-commerce simples em Python</p>
+
+    <div class="cart-info">
+    <a href="/carrinho" style="color: white; text-decoration: none;">
+        🛍 Carrinho: <span id="cart-count">0</span>
+    </a>
+  </div>
+
+  {% if session.get("logged_in") %}
+    <p>
+        <a href="/admin" style="color:white;">Admin</a> |
+        <a href="/logout" style="color:white;">Sair</a>
+    </p>
+{% endif %}
+
+
+  </header>
+
+    <main>{% block content %} {% endblock %}</main>
+
+    <footer>
+      <p>MiniShop © 2025</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/products.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+
+  </body>
+</html>

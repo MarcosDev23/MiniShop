@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block content %}
+<h2>Produtos em destaque</h2>
+
+<div class="products">
+  {% for produto in produtos %}
+  <div class="card">
+    <img
+      src="{{ url_for('static', filename='images/' + produto.imagem) }}"
+      alt="{{ produto.nome }}"
+    />
+
+    <h3>{{ produto.nome }}</h3>
+
+    <p class="price">R$ {{ "%.2f"|format(produto.preco) }}</p>
+
+    <button
+      onclick="addToCart(
+        {{ produto.id }},
+        '{{ produto.nome }}',
+        {{ produto.preco }}
+    )"
+    >
+      Adicionar ao carrinho
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
